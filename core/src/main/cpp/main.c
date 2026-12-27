@@ -609,3 +609,15 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeCoreVersion(JNIEnv *env, jo
 
     return new_string(Version);
 }
+
+JNIEXPORT jstring JNICALL
+Java_com_github_kr328_clash_core_bridge_Bridge_nativeQueryExitIp(JNIEnv *env, jobject thiz,
+                                                                 jstring name) {
+    TRACE_METHOD();
+
+    scoped_string _name = get_string(name);
+
+    scoped_string response = queryExitIp(_name);
+
+    return new_string(response);
+}

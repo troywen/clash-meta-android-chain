@@ -26,6 +26,7 @@ var processors = []processor{
 	patchListeners,
 	patchProviders,
 	validConfig,
+	patchChains, // inject residential landing nodes (chain proxy) after validating user profile
 }
 
 type processor func(cfg *config.RawConfig, profileDir string) error

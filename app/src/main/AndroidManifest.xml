@@ -128,6 +128,12 @@
             android:exported="false"
             android:label="@string/profile" />
         <activity
+            android:name=".ChainProxyActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:label="@string/chain_proxy"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ProxyActivity"
             android:configChanges="uiMode"
             android:exported="false"

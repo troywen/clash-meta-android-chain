@@ -129,6 +129,14 @@ object Clash {
         Bridge.nativeHealthCheckAll()
     }
 
+    /**
+     * Blocking: performs a real http request through [name] and returns
+     * the exit ip information as json (see native/tunnel/exitip.go).
+     */
+    fun queryExitIp(name: String): String {
+        return Bridge.nativeQueryExitIp(name)
+    }
+
     fun patchSelector(selector: String, name: String): Boolean {
         return Bridge.nativePatchSelector(selector, name)
     }

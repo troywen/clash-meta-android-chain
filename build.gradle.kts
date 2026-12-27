@@ -151,7 +151,10 @@ subprojects {
                         keystore.inputStream().use(this::load)
                     }
 
-                    storeFile = rootProject.file("release.keystore")
+                    storeFile = prop.getProperty("keystore.path")
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { file(it) }
+                        ?: rootProject.file("release.keystore")
                     storePassword = prop.getProperty("keystore.password")!!
                     keyAlias = prop.getProperty("key.alias")!!
                     keyPassword = prop.getProperty("key.password")!!

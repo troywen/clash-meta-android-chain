@@ -68,6 +68,30 @@ class ClashManager(private val context: Context) : IClashManager,
         Clash.clearOverride(slot)
     }
 
+    private val chainsFile
+        get() = context.filesDir.resolve("clash").apply { mkdirs() }.resolve("chains.json")
+
+    override fun queryChains(): String {
+        return chainsFile.takeIf { it.exists() }?.readText() ?: ""
+    }
+
+    override fun patchChains(content: String) {
+        val file = chainsFile
+        val tmp = file.resolveSibling("chains.json.tmp")
+
+        tmp.writeText(content)
+        tmp.renameTo(file)
+
+        // reload current profile if service is running
+        context.sendOverrideChanged()
+    }
+
+    override suspend fun queryExitIp(name: String): String {
+        return withContext(Dispatchers.IO) {
+            Clash.queryExitIp(name)
+        }
+    }
+
     override suspend fun healthCheck(group: String) {
         return Clash.healthCheck(group).await()
     }

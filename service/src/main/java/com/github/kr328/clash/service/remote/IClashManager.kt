@@ -23,4 +23,9 @@ interface IClashManager {
     fun clearOverride(slot: Clash.OverrideSlot)
 
     fun setLogObserver(observer: ILogObserver?)
+
+    // chain proxy (residential landing nodes)
+    fun queryChains(): String
+    fun patchChains(content: String)
+    suspend fun queryExitIp(name: String): String
 }
