@@ -128,12 +128,6 @@
             android:exported="false"
             android:label="@string/profile" />
         <activity
-            android:name=".ChainProxyActivity"
-            android:configChanges="uiMode"
-            android:exported="false"
-            android:label="@string/chain_proxy"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".ProxyActivity"
             android:configChanges="uiMode"
             android:exported="false"
@@ -143,6 +137,12 @@
             android:configChanges="uiMode"
             android:exported="false"
             android:label="@string/providers" />
+        <activity
+            android:name=".BridgeActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:label="@string/bridge_studio"
+            android:theme="@style/AppThemeLight" />
         <activity
             android:name=".LogsActivity"
             android:configChanges="uiMode"

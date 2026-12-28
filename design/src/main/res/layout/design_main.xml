@@ -109,13 +109,14 @@
                     app:subtext="@{profileName != null ? @string/format_profile_activated(profileName) : @string/not_selected}"
                     app:text="@string/profile" />
 
-                <com.github.kr328.clash.design.view.LargeActionLabel
+                <com.github.kr328.clash.design.view.LargeActionCard
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/main_label_margin_vertical"
-                    android:onClick="@{() -> self.request(Request.OpenChainProxy)}"
-                    app:icon="@drawable/ic_baseline_stack"
-                    app:text="@string/chain_proxy" />
+                    android:layout_marginVertical="@dimen/main_card_margin_vertical"
+                    android:onClick="@{() -> self.request(Request.OpenBridge)}"
+                    app:icon="@drawable/ic_baseline_swap_vertical_circle"
+                    app:subtext="@string/bridge_studio_desc"
+                    app:text="@string/bridge_studio" />
 
                 <com.github.kr328.clash.design.view.LargeActionLabel
                     android:layout_width="match_parent"
