@@ -181,8 +181,8 @@ val DEFAULT_DNS_SERVERS = listOf(
 )
 
 val DOMESTIC_DNS_SERVERS = listOf(
-    "https://dns.alidns.com/dns-query",
-    "https://doh.pub/dns-query",
+    "223.5.5.5",
+    "119.29.29.29",
 )
 
 val BRIDGE_ROUTING_PRESETS = listOf(

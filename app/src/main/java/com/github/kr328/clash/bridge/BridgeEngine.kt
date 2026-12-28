@@ -520,7 +520,7 @@ object BridgeEngine {
         if (antiLeak.forceFakeIp) {
             sb.appendLine("  enhanced-mode: fake-ip")
             sb.appendLine("  fake-ip-range: 198.18.0.1/16")
-            sb.appendLine("  respect-rules: true")
+            sb.appendLine("  respect-rules: false")
             sb.appendLine("  fake-ip-filter:")
             listOf(
                 "*.lan",
