@@ -444,6 +444,15 @@ object BridgeEngine {
         val poolMap = residentialPool.associateBy { it.id }
 
         val generatedProxiesSb = StringBuilder()
+        val usedProxyNames = summary.nodeNames.toMutableSet()
+        fun ensureUniqueName(baseName: String): String {
+            if (usedProxyNames.add(baseName)) return baseName
+            var counter = 2
+            while (!usedProxyNames.add("$baseName #$counter")) {
+                counter += 1
+            }
+            return "$baseName #$counter"
+        }
         val exitProxyNames = mutableListOf<String>()
         var activeExitName: String? = null
 
@@ -466,18 +475,22 @@ object BridgeEngine {
                         if (block == null || isFirst || previousTarget == null) {
                             previousTarget = hop.refId
                         } else {
-                            val hopName = "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] H${idx + 1}·${sanitize(block.name)}"
+                            val hopName = ensureUniqueName(
+                                "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] H${idx + 1}·${sanitize(block.name)}",
+                            )
                             appendChainedNodeClone(generatedProxiesSb, block, hopName, previousTarget!!)
                             previousTarget = hopName
                         }
                     }
                     BridgeHopKind.RESIDENTIAL -> {
                         val res = poolMap[hop.refId] ?: return@forEachIndexed
-                        val hopName = if (isLast) {
-                            "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] 出口·${sanitize(res.name)}"
-                        } else {
-                            "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] H${idx + 1}·${sanitize(res.name)}"
-                        }
+                        val hopName = ensureUniqueName(
+                            if (isLast) {
+                                "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] 出口·${sanitize(res.name)}"
+                            } else {
+                                "${BridgeConstants.BRIDGE_GENERATED_PREFIX}[$shortChain] H${idx + 1}·${sanitize(res.name)}"
+                            },
+                        )
                         appendResidentialProxyYaml(generatedProxiesSb, res, hopName, previousTarget)
                         previousTarget = hopName
                     }
