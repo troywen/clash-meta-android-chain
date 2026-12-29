@@ -282,6 +282,7 @@
     <string name="shortcut_start_long">启动 Clash 服务</string>
     <string name="shortcut_stop_short">停止 Clash</string>
     <string name="shortcut_stop_long">停止 Clash 服务</string>
+    <string name="chain_proxy">多重桥接 · 住宅IP落地</string>
     <string name="bridge_studio">多重桥接（住宅IP）</string>
     <string name="bridge_studio_desc">普通订阅高速中转 → 个人住宅 IP 出口</string>
 </resources>
